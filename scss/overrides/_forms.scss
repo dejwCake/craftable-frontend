@@ -1,10 +1,10 @@
 // Datepicker compatibility
-.dp__input {
+.dp--input {
     background-color: white;
 }
 
 // Datepicker inside input-group: zero left radius (prepend icon), keep right radius
-.input-group .dp__input {
+.input-group .dp--input {
     border-radius: 0 $border-radius $border-radius 0;
 }
 
@@ -83,18 +83,18 @@ label {
 }
 
 // Vue Datepicker (@vuepic/vue-datepicker) theme
-.dp__active_date {
+.dp--active {
     background: $primary !important;
     border-color: $primary !important;
 }
 
-.dp__range_start,
-.dp__range_end {
+.dp--range-border-start,
+.dp--range-border-end {
     background: $primary !important;
     border-color: $primary !important;
 }
 
-.dp__today {
+.dp--today {
     border-color: $primary !important;
 }
 

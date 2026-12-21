@@ -19,6 +19,7 @@
                     :formats="{ input: config.format }"
                     auto-apply
                     :locale="config.locale"
+                    :week-start="config.weekStart ?? WeekStart.Monday"
                     :input-attrs="{ hideInputIcon: true, clearable: false }"
                     @update:model-value="$emit('update:modelValue', $event)"
                 ></VueDatePicker>
@@ -29,7 +30,8 @@
 </template>
 
 <script setup>
-import { VueDatePicker } from '@vuepic/vue-datepicker';
+import { VueDatePicker, WeekStart } from '@vuepic/vue-datepicker';
+import '@vuepic/vue-datepicker/dist/main.css';
 
 defineProps({
     modelValue: { type: [String, Date, Object], default: '' },

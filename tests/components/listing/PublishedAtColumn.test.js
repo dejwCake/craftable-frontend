@@ -5,9 +5,10 @@ vi.mock('@vuepic/vue-datepicker', () => ({
     VueDatePicker: {
         name: 'VueDatePicker',
         template: '<div class="datepicker-stub"></div>',
-        props: ['modelValue', 'modelType', 'format', 'formatLocale', 'enableTimePicker', 'enableSeconds', 'inline', 'autoApply'],
+        props: ['modelValue', 'modelType', 'formats', 'locale', 'weekStart', 'timeConfig', 'inline', 'autoApply'],
         emits: ['update:modelValue'],
     },
+    WeekStart: { Sunday: 0, Monday: 1 },
 }));
 
 vi.mock('@kyvg/vue3-notification', () => ({
@@ -60,6 +61,17 @@ describe('PublishedAtColumn', () => {
         const wrapper = mountColumn({ published_at: '2026-04-01 10:00:00' });
         expect(wrapper.text()).toContain('This item will be published at');
         expect(wrapper.text()).toContain('Publish now');
+    });
+
+    it('publish later opens an inline picker with the time, starting the week on Monday', async () => {
+        const wrapper = mountColumn({ published_at: null });
+        await wrapper.find('span.btn-info').trigger('click');
+
+        const picker = wrapper.findComponent({ name: 'VueDatePicker' });
+        expect(picker.props('inline')).toBe(true);
+        expect(picker.props('formats')).toEqual({ input: 'dd.MM.yyyy HH:mm' });
+        expect(picker.props('timeConfig')).toEqual({ enableTimePicker: true, enableSeconds: false });
+        expect(picker.props('weekStart')).toBe(1);
     });
 
     it('publish now shows confirm modal and posts on confirm', async () => {

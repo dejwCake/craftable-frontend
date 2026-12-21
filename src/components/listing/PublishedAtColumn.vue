@@ -3,8 +3,7 @@
         {{ formatDatetime(item.published_at, datetimeFormat) }}
     </span>
     <span v-if="item.published_at > now">
-        <small>{{ translations.will_be_published }}</small
-        ><br />
+        <small>{{ translations.will_be_published }}</small><br />
         {{ formatDatetime(item.published_at, datetimeFormat) }}
         <span class="cursor-pointer" :title="translations.publish_later" role="button" @click="openPublishLater()">
             <i class="fa fa-calendar"></i>
@@ -53,10 +52,10 @@
         <VueDatePicker
             v-model="publishDate"
             model-type="yyyy-MM-dd HH:mm:ss"
-            :format="'dd.MM.yyyy HH:mm'"
-            :format-locale="dateFnsLocale"
-            :enable-time-picker="true"
-            :enable-seconds="false"
+            :formats="{ input: 'dd.MM.yyyy HH:mm' }"
+            :locale="dateFnsLocale"
+            :week-start="WeekStart.Monday"
+            :time-config="{ enableTimePicker: true, enableSeconds: false }"
             :inline="true"
             auto-apply
         />
@@ -81,7 +80,8 @@
 
 <script setup>
 import { ref } from 'vue';
-import { VueDatePicker } from '@vuepic/vue-datepicker';
+import { VueDatePicker, WeekStart } from '@vuepic/vue-datepicker';
+import '@vuepic/vue-datepicker/dist/main.css';
 import { notifySuccess, notifyError } from '../../utils/notify.js';
 // Use the globally configured axios instance (with CSRF token and X-Requested-With header)
 const axios = window.axios;

@@ -1,5 +1,37 @@
 # Upgrading within v2
 
+## Upgrade to 2.7.0
+
+The dependencies are updated to their latest versions, among them `@vuepic/vue-datepicker` 14,
+CKEditor 5 49 and `@ckeditor/ckeditor5-vue` 9. Nothing breaks; the package keeps them to itself.
+
+### The date picker brings its own stylesheet
+
+`FormDatePicker` and `PublishedAtColumn` import the `@vuepic/vue-datepicker` stylesheet themselves,
+so the project no longer needs the picker. To clean up, remove these lines from
+`resources/js/admin/admin.js` and `@vuepic/vue-datepicker` from `package.json`, unless the project
+uses the picker in its own components (the `Datetime` component is not used by generated code):
+
+```js
+import { VueDatePicker } from '@vuepic/vue-datepicker';
+import '@vuepic/vue-datepicker/dist/main.css';
+
+app.component('Datetime', VueDatePicker);
+```
+
+A project that keeps its own `@vuepic/vue-datepicker` 12 keeps working: its stylesheet styles the
+old class names, and the CSS variables it shares with version 14 have the same values.
+
+### Date picker styles and week start
+
+- Version 13 of the picker renamed every class from underscores to dashes (`dp__input` →
+  `dp--input`, `dp__active_date` → `dp--active`, `dp__today` → `dp--today`) and removed
+  `dp__range_start` and `dp__range_end` (use `dp--range-border-start` / `dp--range-border-end`).
+  The package's theme in `scss/overrides/_forms.scss` is updated; rename the classes in your own
+  style overrides of the package's pickers too.
+- The picker now takes the first day of the week from its locale. The package's pickers keep
+  starting on Monday; set `weekStart` in the `FormDatePicker` `config` to change it (`0` is Sunday).
+
 ## Upgrade to 2.6.0
 
 Nothing breaks; the steps below are only needed to use the new pages.
