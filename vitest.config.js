@@ -16,6 +16,8 @@ export default defineConfig({
         setupFiles: ['./tests/setup.js'],
         // Node's built-in Web Storage would shadow happy-dom's localStorage and warn without --localstorage-file.
         execArgv: ['--no-experimental-webstorage'],
+        // Each worker holds its own happy-dom and Vue (~500 MB); one per core overruns Docker's memory and gets OOM-killed.
+        maxWorkers: '50%',
         include: ['tests/**/*.test.js'],
         coverage: {
             reportsDirectory: './tests/coverage',
