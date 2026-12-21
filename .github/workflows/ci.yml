@@ -11,7 +11,7 @@ jobs:
     container:
       image: dejwcake/node26:1
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: npm ci
       - run: npm run format:check
 
@@ -21,7 +21,7 @@ jobs:
     container:
       image: dejwcake/node26:1
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: npm ci
       - run: npm run lint
 
@@ -31,7 +31,7 @@ jobs:
     container:
       image: dejwcake/node26:1
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: npm ci
       - run: npm run lint:style
 
@@ -42,7 +42,7 @@ jobs:
     container:
       image: dejwcake/node26:1
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - run: npm ci
       - run: |
           npm run test:coverage
